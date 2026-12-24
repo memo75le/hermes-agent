@@ -11,6 +11,7 @@ on:
       - '.github/workflows/archive-inputs.yml'
   workflow_call:
     inputs:
+    ''
       sha:
         description: 'The admitted commit whose pins are archived.'
         required: true
@@ -47,3 +48,4 @@ jobs:
       - name: Report the unprovisioned archive
         if: env.CLOUDFLARE_R2_ACCOUNT_ID == ''
         run: echo "::notice::CLOUDFLARE_R2_* secrets are not configured; pinned inputs were not archived."
+
